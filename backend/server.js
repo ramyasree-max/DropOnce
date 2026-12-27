@@ -80,5 +80,6 @@ if(require.main===module){
   const {app,service}=createApp();
   service.cleanup();setInterval(service.cleanup,30000);
   const port=process.env.PORT||3000;
-  app.listen(port,'127.0.0.1',()=>console.log(`DropOnce: http://localhost:${port}`));
-}
+  app.listen(port, '0.0.0.0', () => {
+  console.log(`DropOnce running on port ${port}`);
+});
